@@ -59,6 +59,7 @@ export default function DashboardSONAP() {
       statut: s.statut as any,
       entrepriseId: s.entreprise_id,
       entrepriseNom: '',
+      entrepriseSigle: '',
       coordonnees: s.latitude && s.longitude ? { lat: s.latitude, lng: s.longitude } : undefined,
       stockActuel: { essence: s.stock_essence, gasoil: s.stock_gasoil, gpl: s.stock_gpl, lubrifiants: s.stock_lubrifiants },
       capacite: { essence: s.capacite_essence, gasoil: s.capacite_gasoil, gpl: s.capacite_gpl, lubrifiants: s.capacite_lubrifiants },

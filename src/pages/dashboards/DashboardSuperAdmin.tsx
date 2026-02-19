@@ -82,7 +82,7 @@ export default function DashboardSuperAdmin() {
         supabase.from('entreprises').select('*', { count: 'exact', head: true }),
         supabase.from('stations').select('*', { count: 'exact', head: true }),
         supabase.from('alertes').select('*', { count: 'exact', head: true }).eq('resolu', false),
-        supabase.from('stations').select('*, entreprises:entreprise_id(nom, sigle)')
+        supabase.from('stations').select('*, entreprises:entreprise_id(nom, sigle, logo_url)')
       ]);
 
       setStats({
@@ -99,9 +99,12 @@ export default function DashboardSuperAdmin() {
         adresse: s.adresse,
         ville: s.ville,
         region: s.region,
+        coordonnees: s.latitude && s.longitude ? { lat: s.latitude, lng: s.longitude } : undefined,
         type: s.type as any,
         entrepriseId: s.entreprise_id,
         entrepriseNom: s.entreprises?.nom || 'Inconnu',
+        entrepriseSigle: s.entreprises?.sigle || '',
+        entrepriseLogo: s.entreprises?.logo_url || undefined,
         capacite: {
           essence: s.capacite_essence,
           gasoil: s.capacite_gasoil,
